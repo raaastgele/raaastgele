@@ -1,0 +1,10 @@
+Bu sitede kullanılan açık kaynak parçalar
+
+opus-decoder 0.7.12 (Ethan Halsall ve katkıda bulunanlar), MIT lisansı
+https://github.com/eshaz/wasm-audio-decoders
+İçindeki libopus: Xiph.Org Foundation, Skype Limited, Octasic, Jean-Marc Valin, Timothy B. Terriberry, CSIRO, Gregory Maxwell, Mark Borgerding, Erik de Castro Lopo; BSD lisansı
+https://opus-codec.org/license/
+
+lamejs 1.2.1 (Zhuker), LAME MP3 kodlayıcısını kullanır, LGPL lisansı
+https://github.com/zhuker/lamejs
+https://lame.sourceforge.net
