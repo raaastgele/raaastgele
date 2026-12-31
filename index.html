@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Raaastgele</title>
 <meta name="description" content="Her basışta başka bir şarkı. Raaastgele, Türkçe, İngilizce, Japonca ve daha birçok dilde, hiçbir yerde duymadığın nostaljik aşk ve ayrılık şarkıları çalar.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-b3eWXsUKlasx3DLmF5TKforTD860z5sFnXRdWqdBV0g=' 'sha256-33oVWHL7XKja94gE79gZvJFcZIWDY+5qJMa65LDHrGM=' 'sha256-kr2YHREc7SHx9O5q6YvXfpD3AoWs/cM1hHFox7bjJqs=' 'sha256-zwnUFpLAgK783pHUdEL5DGXDY7YLnyJDMUpRL17Jdx8=' 'sha256-6nt+qskHPeUyg048ylqaXNKChEEoWU5awHh3fW/HcDA=' 'sha256-BT/ldmJllyG0JmDBbLhWYHndRkeUq3WOGAZjjBMKkqE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-b3eWXsUKlasx3DLmF5TKforTD860z5sFnXRdWqdBV0g=' 'sha256-9Yc2IKn4FRODXABNmIYGQdWvIqKEgbj1J2Nd92SlDrg=' 'sha256-kr2YHREc7SHx9O5q6YvXfpD3AoWs/cM1hHFox7bjJqs=' 'sha256-zwnUFpLAgK783pHUdEL5DGXDY7YLnyJDMUpRL17Jdx8=' 'sha256-6nt+qskHPeUyg048ylqaXNKChEEoWU5awHh3fW/HcDA=' 'sha256-7yHe6Wf2C0ZZUX3gRKHRknWzP6YI6OkPOyzX6tdhSN4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -87,7 +87,7 @@ html:not(.camsiz) #oyna svg,html:not(.camsiz) #cizgi i,html:not(.camsiz) #cizgi 
 /* küçük resimli baş: artı listesinde ve Cep'te */
 .bas{display:grid;grid-template-columns:130px minmax(0,1fr);gap:0 22px;flex:none;margin-bottom:18px;min-height:150px;align-content:start}
 .bas .yer{grid-row:1/4;height:150px;width:130px}
-.akan{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-inline:calc(-1*var(--kenar));padding:0 var(--kenar) 12px;scrollbar-width:thin}
+.akan{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;margin-inline:calc(-1*var(--kenar));padding:0 var(--kenar) 12px;scrollbar-width:thin}
 #liste,#cep{flex-direction:column}
 dl{display:grid;grid-template-columns:min(130px,30vw) minmax(0,1fr);gap:0 22px}
 dt,dd{min-height:44px;padding-block:11px}dt{color:var(--gri)}
@@ -128,7 +128,7 @@ input::placeholder,textarea::placeholder{color:var(--gri);opacity:1}
   #satirlar{grid-column:2;grid-row:2;margin-bottom:8px}
   /* artı listesi ve Cep: resim yerinde kalır, sağ sütun değişir */
   #uyg[data-yer=liste]>#liste,#uyg[data-yer=cep]>#cep{display:grid;grid-template-columns:minmax(0,1fr) var(--yan);grid-template-rows:auto auto auto minmax(0,1fr);column-gap:clamp(24px,3.4vw,56px)}
-  .bas{display:contents}.bas>.s,.akan{grid-column:2}.bas .yer{grid-column:1;grid-row:1/5;width:auto;height:calc(100% + 40px)}.akan{margin-top:14px}
+  dl{grid-template-columns:max-content minmax(0,1fr)}.bas{display:contents}.bas>.s,.akan{grid-column:2}.bas .yer{grid-column:1;grid-row:1/5;width:auto;height:calc(100% + 40px)}.akan{margin-top:14px}
   #uyg:not([data-yer=doom]) #alt{width:var(--yan);margin-left:auto}
 }
 @media (min-aspect-ratio:1/1) and (min-width:1000px) and (min-height:640px){:root{--s:54px;--y:38px;--kenar:32px;--ic:22px;--k:18px}#cepListe b{font-size:26px}#sure{font-size:16px}#ust{top:14px}#ic{bottom:9px}#uyg:not([data-yer=doom]) #arti{padding-bottom:9px}}
@@ -272,7 +272,7 @@ const Stok = (() => {
   const kur = l => { L = l; K.clear(); N.clear(); for (const s of L) K.set(s.k, s); return L.length; };
   const bul = kod => K.get(kod) || null, P = new Map(),
     /* sözün zamanı: parti dosyası bir kez iner, içindeki bütün şarkılara dağılır */
-    ayrinti = s => { if (s.soz) return Promise.resolve(s); let p = P.get(s.d); if (!p) { p = (async () => { for (let i = 0; ; i++) try { const r = await fetch('sarki/' + s.d + '.json'); if (!r.ok) throw new Error(s.d + ' ' + r.status); const j = await r.json(); for (const x of L) if (x.d === s.d && j[x.id]) Object.assign(x, j[x.id]); return; } catch (e) { if (i > 1) throw e; await new Promise(t => setTimeout(t, 700 * (i + 1))); } })(); P.set(s.d, p); p.catch(() => P.delete(s.d)); } return p.then(() => s); },
+    ayrinti = s => { if (s.soz) return Promise.resolve(s); let p = P.get(s.d); if (!p) { p = (async () => { for (let i = 0; ; i++) try { const r = await fetch('sarki/' + s.d + '.json' + '?v=edf6f89c'); if (!r.ok) throw new Error(s.d + ' ' + r.status); const j = await r.json(); for (const x of L) if (x.d === s.d && j[x.id]) Object.assign(x, j[x.id]); return; } catch (e) { if (i > 1) throw e; await new Promise(t => setTimeout(t, 700 * (i + 1))); } })(); P.set(s.d, p); p.catch(() => P.delete(s.d)); } return p.then(() => s); },
     kodCoz = m => { const k = Zar.kodCoz(m); return k === 'eski' || K.has(k) ? k : null; };
 
   /* ---------- ekranın okuduğu nota: zaman tik olarak (tempo * 1,6 tik = 1 saniye) ---------- */
@@ -2429,7 +2429,7 @@ let bildirZ = 0; const bildir = m => { const b = $('bildir'); b.textContent = m;
 const dk = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'), yaz = (el, m) => { if (el._m !== m) { el._m = m; el.textContent = m; } };
 const ikili = (el, a, b) => { const m = a + '\u0001' + (b || ''); if (el._m === m) return; el._m = m; el.textContent = a; if (b) { const s = document.createElement('small'); s.textContent = b; el.append(s); } };
 const tamlayan = s => { const m = s.replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase().match(/[aeıioöuü]/g), v = { a: 'ı', ı: 'ı', e: 'i', i: 'i', o: 'u', u: 'u', ö: 'ü', ü: 'ü' }[m ? m[m.length - 1] : 'i']; return `${s}'${/[aeıioöuüAEIİOÖUÜ]$/.test(s) ? 'n' : ''}${v}n`; };
-try { Stok.kur(await (await fetch('sarki/liste.json')).json()); } catch (e) { console.error(e); return bildir('Şarkı listesi inmedi. Sayfayı yenile.'); }
+try { Stok.kur(await (await fetch('sarki/liste.json?v=edf6f89c')).json()); } catch (e) { console.error(e); return bildir('Şarkı listesi inmedi. Sayfayı yenile.'); }
 const { Kaset, sesAc } = Calar; Calar.hataVer(() => bildir('Şarkı inmedi, yeniden dokun')); Calar.vokal(depo.al('vokal', true) !== false);
 
 const dilAd = g => ({ tr: 'Türkçe', en: 'İngilizce', ja: 'Japonca', es: 'İspanyolca', fr: 'Fransızca', it: 'İtalyanca', ko: 'Korece', pt: 'Portekizce', el: 'Yunanca', ru: 'Rusça', ar: 'Arapça', de: 'Almanca', fa: 'Farsça', uy: 'uydurma dil' })[g.vokal] || 'sözsüz';
