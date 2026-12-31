@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Raaastgele</title>
 <meta name="description" content="Her basışta başka bir şarkı. Raaastgele, Türkçe, İngilizce, Japonca ve daha birçok dilde, hiçbir yerde duymadığın nostaljik aşk ve ayrılık şarkıları çalar.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-b3eWXsUKlasx3DLmF5TKforTD860z5sFnXRdWqdBV0g=' 'sha256-5wp4BBo0+GRGgv6ueIdbmSFZiBQhv4fDGb33Wo/W9Ro=' 'sha256-kr2YHREc7SHx9O5q6YvXfpD3AoWs/cM1hHFox7bjJqs=' 'sha256-zwnUFpLAgK783pHUdEL5DGXDY7YLnyJDMUpRL17Jdx8=' 'sha256-6nt+qskHPeUyg048ylqaXNKChEEoWU5awHh3fW/HcDA=' 'sha256-k4P9baCi1C3jRaBCQ14R8bwYrdjy4wtIXI/oxRUf3GA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-b3eWXsUKlasx3DLmF5TKforTD860z5sFnXRdWqdBV0g=' 'sha256-kMTvUBXTW1FbQA8j13uW3wHDpGfQHe8Mivnb/bFUElM=' 'sha256-kr2YHREc7SHx9O5q6YvXfpD3AoWs/cM1hHFox7bjJqs=' 'sha256-zwnUFpLAgK783pHUdEL5DGXDY7YLnyJDMUpRL17Jdx8=' 'sha256-pdbzBLXAOyiyArF2Dr1zEawU7UyJLaZbmTOxPm9ERmc=' 'sha256-SUygED++Dp6oXmD3l/lAlbMG/nd5F7N7DInfoAUIDgA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -272,9 +272,9 @@ const Stok = (() => {
   let L = []; const K = new Map(), N = new Map();
   const kur = l => { L = l; K.clear(); N.clear(); for (const s of L) K.set(s.k, s); return L.length; };
   const linkten = m => { const k = kodCoz(m), i = String(m).trim().toLowerCase(); return k && k !== 'eski' ? k : (L.find(s => s.id === i) || {}).k || null; };   // paylaşılan bağlantıdaki ad ya da kod
-  const bul = kod => K.get(kod) || null, P = new Map(),
+  const SOZ = d => 'sarki/' + d + '.json?v=94533ee2', bul = kod => K.get(kod) || null, P = new Map(),
     /* sözün zamanı: parti dosyası bir kez iner, içindeki bütün şarkılara dağılır */
-    ayrinti = s => { if (s.soz) return Promise.resolve(s); let p = P.get(s.d); if (!p) { p = (async () => { for (let i = 0; ; i++) try { const r = await fetch('sarki/' + s.d + '.json' + '?v=edf6f89c'); if (!r.ok) throw new Error(s.d + ' ' + r.status); const j = await r.json(); for (const x of L) if (x.d === s.d && j[x.id]) Object.assign(x, j[x.id]); return; } catch (e) { if (i > 1) throw e; await new Promise(t => setTimeout(t, 700 * (i + 1))); } })(); P.set(s.d, p); p.catch(() => P.delete(s.d)); } return p.then(() => s); },
+    ayrinti = s => { if (s.soz) return Promise.resolve(s); let p = P.get(s.d); if (!p) { p = (async () => { for (let i = 0; ; i++) try { const r = await fetch(SOZ(s.d)); if (!r.ok) throw new Error(s.d + ' ' + r.status); const j = await r.json(); for (const x of L) if (x.d === s.d && j[x.id]) Object.assign(x, j[x.id]); return; } catch (e) { if (i > 1) throw e; await new Promise(t => setTimeout(t, 700 * (i + 1))); } })(); P.set(s.d, p); p.catch(() => P.delete(s.d)); } return p.then(() => s); },
     kodCoz = m => { const k = Zar.kodCoz(m); return k === 'eski' || K.has(k) ? k : null; };
 
   /* ---------- ekranın okuduğu nota: zaman tik olarak (tempo * 1,6 tik = 1 saniye) ---------- */
@@ -297,14 +297,14 @@ const Stok = (() => {
   const sade = m => Zar.isimTemizle(m).replace(/[^\p{L}\p{N} ]/gu, ''), adla = m => { const q = sade(m), s = (q.length > 2 || /[\u3040-\u9fff\uac00-\ud7a3]/.test(q)) && (L.find(s => sade(s.ad) === q) || L.find(s => s.anlam && sade(s.anlam) === q)); return s ? s.k : null; };   // yabancı şarkı Türkçe anlamıyla da bulunur
   /* sıradaki: önce hiç duyulmamışlar. Son çalanlara benzeyen geri durur: aynı tür, aynı yer, aynı söz, hep aynı ses, hep aynı yaka */
   const PAY = { tr: .42, en: .18, ja: .13, es: .06, fr: .05, it: .05, ko: .04, pt: .02, de: .02, ru: .02, el: .01 };                                         // dillerin payı: az olan dil de sıkça gelsin
-  function siradaki(son, duyulan) {
-    let A = L.filter(s => !duyulan.has(s.k) && !son.includes(s.k)); if (!A.length) { const sira = [...duyulan.keys()], uzak = new Set(sira.slice(0, Math.max(1, Math.ceil(L.length / 2)))); A = L.filter(s => uzak.has(s.k) && s.k !== son[son.length - 1]); if (!A.length) A = L; }
+  function siradaki(son, duyulan, uygun) {                                                       // uygun: internet yokken yalnız eldekiler
+    const H = uygun ? L.filter(uygun) : L; let A = H.filter(s => !duyulan.has(s.k) && !son.includes(s.k)); if (!A.length) { const sira = [...duyulan.keys()], uzak = new Set(sira.slice(0, Math.max(1, Math.ceil(H.length / 2)))); A = H.filter(s => uzak.has(s.k) && s.k !== son[son.length - 1]); if (!A.length) A = H.filter(s => !son.slice(-Math.floor(H.length / 2) || son.length).includes(s.k)); if (!A.length) A = H; }
     const S = son.slice(-6).reverse().map(bul).filter(Boolean), kadin = s => /kadın/.test(s.ses), yer = s => s.konu.yer[0].split('/')[0];
     const adet = {}; for (const s of A) adet[s.dil] = (adet[s.dil] || 0) + 1;
     const W = A.map(s => { let w = Math.min(4, Math.max(.5, (PAY[s.dil] || .02) * A.length / adet[s.dil])); S.forEach((o, i) => { const y = 1 / (i + 1); if (o.tur === s.tur) w *= 1 - .9 * y; if (yer(o) === yer(s)) w *= 1 - .85 * y; if (o.konu.id === s.konu.id) w *= .04; if (i < 2 && kadin(o) === kadin(s)) w *= .55; if (i < 2 && !!o.dogu === !!s.dogu) w *= .5; if (i < 1 && Math.abs(o.his - s.his) < .08) w *= .7; if (i < 3 && o.dil === s.dil) w *= s.dil === 'tr' ? .6 : .12; }); return Math.max(w, 1e-6); });
     let r = Math.random() * W.reduce((a, b) => a + b, 0); for (let i = 0; i < A.length; i++) if ((r -= W[i]) < 0) return A[i].k; return A[A.length - 1].k;
   }
-  return { kur, bul, nota, kodCoz, linkten, gunun, isminin, adla, siradaki, get sayi() { return L.length; } };
+  return { kur, bul, nota, ayrinti, inenler: () => [...P.keys()].map(SOZ), kodCoz, linkten, gunun, isminin, adla, siradaki, get sayi() { return L.length; } };
 })();
 if (typeof module !== 'undefined') module.exports = Stok;
 </script>
@@ -2368,9 +2368,10 @@ const Calar = (() => {
   async function cevir(d) { const eski = d.url; d.url = URL.createObjectURL(wav(await coz(await d.b.arrayBuffer()))); d.opus = false; if (eski) URL.revokeObjectURL(eski); return d; }
 
   /* dosya: iner, elde durur; en eskisi bırakılır */
+  const WEBM = /\.webm(\?|$)/;
   function al(u) {
     let p = elde.get(u); if (p) { elde.delete(u); elde.set(u, p); return p; }
-    p = (async () => { for (let i = 0; ; i++) try { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); const opus = u.endsWith('.webm'), b = new Blob([await r.arrayBuffer()], { type: opus ? 'audio/webm' : 'audio/mpeg' }), d = { b, opus, url: '' }; if (opus && !yerli) return await cevir(d); d.url = URL.createObjectURL(b); return d; } catch (e) { if (i > 2) throw e; await bekle(400 * 2 ** i); } })();
+    p = (async () => { for (let i = 0; ; i++) try { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); const opus = WEBM.test(u), b = new Blob([await r.arrayBuffer()], { type: opus ? 'audio/webm' : 'audio/mpeg' }), d = { b, opus, url: '' }; if (opus && !yerli) return await cevir(d); d.url = URL.createObjectURL(b); return d; } catch (e) { if (i > 2) throw e; await bekle(400 * 2 ** i); } })();
     elde.set(u, p); p.catch(() => elde.delete(u));
     for (const [e, q] of elde) { if (elde.size <= (yerli ? 8 : 4)) break; if (kanallar.some(x => x.k && x.k.u === e)) continue; elde.delete(e); q.then(x => URL.revokeObjectURL(x.url)).catch(() => {}); }
     return p;
@@ -2417,7 +2418,7 @@ const Calar = (() => {
   const lame = async () => (await betik('lame.min.js')).lamejs;
   const kunye = (ad, kim) => { const F = [['TIT2', ad], ['TPE1', kim]].map(([k, m]) => { const g = new Uint8Array(13 + m.length * 2), v = new DataView(g.buffer); for (let i = 0; i < 4; i++) g[i] = k.charCodeAt(i); v.setUint32(4, 3 + m.length * 2); g.set([1, 255, 254], 10); for (let i = 0; i < m.length; i++) v.setUint16(13 + i * 2, m.charCodeAt(i), true); return g; }), n = F.reduce((t, g) => t + g.length, 0); return [new Uint8Array([73, 68, 51, 3, 0, 0, n >> 21 & 127, n >> 14 & 127, n >> 7 & 127, n & 127]), ...F]; };
   async function mp3(b, ad, adim) { const J = await lame(), { L, R } = await coz(await b.arrayBuffer(), x => adim(x * .25)), e = new J.Mp3Encoder(2, 48000, 160), O = kunye(ad, 'Raaastgele'), t = x => Int16Array.from(x, tam16); for (let i = 0; i < L.length; i++) { const l = t(L[i]), r = t(R[i]); for (let j = 0; j < l.length; j += 115200) { O.push(e.encodeBuffer(l.subarray(j, j + 115200), r.subarray(j, j + 115200))); await bekle(0); } adim(.25 + .75 * (i + 1) / L.length); } O.push(e.flush()); return new Blob(O, { type: 'audio/mpeg' }); }
-  async function indir(kod, { ayri = false, adim = () => {} } = {}) { const s = Stok.bul(kod); if (!ayri) { const d = await al(!vAcik && s.muzik ? s.muzik : s.dosya); return s.dosya.endsWith('.webm') ? mp3(d.b, s.ad, adim) : d.b; } const oku = async u => new Uint8Array(await (await al(u)).b.arrayBuffer()); return zip([[s.ad + ' - muzik.mp3', await oku(s.muzik)], [s.ad + ' - vokal.mp3', await oku(s.vokal)]]); }
+  async function indir(kod, { ayri = false, adim = () => {} } = {}) { const s = Stok.bul(kod); if (!ayri) { const d = await al(!vAcik && s.muzik ? s.muzik : s.dosya); return WEBM.test(s.dosya) ? mp3(d.b, s.ad, adim) : d.b; } const oku = async u => new Uint8Array(await (await al(u)).b.arrayBuffer()); return zip([[s.ad + ' - muzik.mp3', await oku(s.muzik)], [s.ad + ' - vokal.mp3', await oku(s.vokal)]]); }
   return { Kaset, sesAc, vokal, indir, get vokalAcik() { return vAcik; }, hataVer(f) { hata = f; }, bitinceVer(f) { bitince = f; }, dugmeler(d) { dugme = d; } };
 })();
 </script>
@@ -2432,7 +2433,7 @@ const ALAN = (document.querySelector('link[rel=canonical]') || {}).href || '';  
 const dk = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'), yaz = (el, m) => { if (el._m !== m) { el._m = m; el.textContent = m; } };
 const ikili = (el, a, b) => { const m = a + '\u0001' + (b || ''); if (el._m === m) return; el._m = m; el.textContent = a; if (b) { const s = document.createElement('small'); s.textContent = b; el.append(s); } };
 const tamlayan = s => { const m = s.replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase().match(/[aeıioöuü]/g), v = { a: 'ı', ı: 'ı', e: 'i', i: 'i', o: 'u', u: 'u', ö: 'ü', ü: 'ü' }[m ? m[m.length - 1] : 'i']; return `${s}'${/[aeıioöuüAEIİOÖUÜ]$/.test(s) ? 'n' : ''}${v}n`; };
-try { Stok.kur(await (await fetch('sarki/liste.json?v=edf6f89c')).json()); } catch (e) { console.error(e); return bildir('Şarkı listesi inmedi. Sayfayı yenile.'); }
+try { Stok.kur(await (await fetch('sarki/liste.json?v=94533ee2')).json()); } catch (e) { console.error(e); return bildir('Şarkı listesi inmedi. Sayfayı yenile.'); }
 const { Kaset, sesAc } = Calar; Calar.hataVer(() => bildir('Şarkı inmedi, yeniden dokun')); Calar.vokal(depo.al('vokal', true) !== false);
 
 const dilAd = g => ({ tr: 'Türkçe', en: 'İngilizce', ja: 'Japonca', es: 'İspanyolca', fr: 'Fransızca', it: 'İtalyanca', ko: 'Korece', pt: 'Portekizce', el: 'Yunanca', ru: 'Rusça', ar: 'Arapça', de: 'Almanca', fa: 'Farsça', uy: 'uydurma dil' })[g.vokal] || 'sözsüz';
@@ -2510,7 +2511,10 @@ const durum = { yer: 'ev', kod: null, nota: null, kaset: null, kaynak: '' }, soz
 let gecmis = depo.al('gecmis', []).filter(k => Stok.bul(k)).slice(-12);
 /* duyulan şarkılar hatırlanır ki yeni şarkı hep yeni olsun; hepsi bitince en eskiden başlar */
 const duyulan = new Map(depo.al('duyulan', []).filter(k => Stok.bul(k)).map(k => [k, 1])), duydu = k => { duyulan.delete(k); duyulan.set(k, 1); depo.koy('duyulan', [...duyulan.keys()]); gecmis = gecmis.filter(x => x !== k).concat(k).slice(-12); depo.koy('gecmis', gecmis); };
-const siradakiler = new Set(), sonrakiKod = () => { const bekleyen = new Map(duyulan); for (const k of siradakiler) bekleyen.set(k, 1); const k = Stok.siradaki(gecmis.concat([...siradakiler]), bekleyen); siradakiler.add(k); if (siradakiler.size > 6) siradakiler.delete(siradakiler.values().next().value); return k; };
+/* internet yokken: cepteki ve son dinlenen şarkılar tarayıcıda durur, yalnız onlar çalar (kendi sitesinde) */
+const sakli = new Set(), kopuk = () => navigator.onLine === false && sakli.size > 0, sakliOku = async () => { if (ALAN && 'caches' in window) try { sakli.clear(); for (const ad of ['cep', 'sarki']) for (const q of await (await caches.open(ad)).keys()) { const m = /\/sarki\/([a-z0-9-]+)\.webm/.exec(q.url); if (m) sakli.add(m[1]); } } catch { /* saklama kapalı */ } };
+if (navigator.onLine === false) await sakliOku();
+const siradakiler = new Set(), sonrakiKod = () => { const bekleyen = new Map(duyulan); for (const k of siradakiler) bekleyen.set(k, 1); const k = Stok.siradaki(gecmis.concat([...siradakiler]), bekleyen, kopuk() ? s => sakli.has(s.id) : null); siradakiler.add(k); if (siradakiler.size > 6) siradakiler.delete(siradakiler.values().next().value); return k; };
 var bosta = f => (window.requestIdleCallback || (g => setTimeout(g, 400)))(f, { timeout: 2500 });
 const yedekler = [], YEDEK = 2;  // sıradaki şarkılar arkada iner: dokununca hemen çalar, üst üste geçilince de
 const yavas = () => Math.random() < 1 / 70 ? .93 : 1;
@@ -2542,7 +2546,8 @@ Calar.dugmeler({ cal: () => { if (!durum.kaset.caliyor) calDur(); }, dur: () => 
 let db = null, kim = null, cep = depo.al('cep', []).filter(x => x && Stok.bul(x.k));
 /* eski motorun şarkıları çalmaz ama kodları atılmaz: kenarda durur */
 const cepEski = [...new Set(depo.al('cepEski', []).concat(depo.al('cep', []).filter(x => x && Zar.kodCoz(String(x.k)) === 'eski').map(x => x.k)))]; if (cepEski.length) depo.koy('cepEski', cepEski);
-const cepYaz = () => { depo.koy('cep', cep); yaz($('alt').querySelector('[data-s=cep]'), cep.length ? 'Cep ' + cep.length : 'Cep'); if (durum.yer === 'cep') cepCiz(); };
+let cepIs = Promise.resolve(); const cepSakla = () => { if (!ALAN || !('caches' in window) || !(navigator.serviceWorker && navigator.serviceWorker.controller)) return; cepIs = cepIs.then(async () => { const c = await caches.open('cep'), L = cep.map(x => Stok.bul(x.k)).filter(Boolean), iste = new Set(L.map(s => new URL(s.dosya, location.href).href)), var_ = new Set((await c.keys()).map(q => q.url)); for (const u of var_) if (!iste.has(u)) await c.delete(u); if (navigator.onLine === false) return; for (const s of L) await Stok.ayrinti(s).catch(() => {}); for (const u of iste) if (!var_.has(u)) { const r = await caches.match(u, { ignoreVary: true }) || await fetch(u); if (r.status === 200) await c.put(u, r.clone()); } }).catch(() => { /* yer yoksa cep yine çalışır, internet ister */ }); };
+const cepYaz = () => { depo.koy('cep', cep); cepSakla(); yaz($('alt').querySelector('[data-s=cep]'), cep.length ? 'Cep ' + cep.length : 'Cep'); if (durum.yer === 'cep') cepCiz(); };
 const cepYol = () => db && kim ? db.collection('data/users/' + kim) : null;
 async function cepGonder(x) { const y = cepYol(); if (!y || x.s) return; try { await y.doc(x.k).set({ t: x.t }); x.s = 1; depo.koy('cep', cep); } catch { /* misafir: cihazda kalır */ } }
 function cepDegis(kod) { const i = cep.findIndex(x => x.k === kod); if (i >= 0) { cep.splice(i, 1); const y = cepYol(); if (y) y.doc(kod).delete().catch(() => {}); } else { const x = { k: kod, t: Date.now() }; cep.unshift(x); cepGonder(x); } cepYaz(); tuslar(); if (D.l[D.i]) klipYaz(); return i < 0; }
@@ -2560,6 +2565,10 @@ function cepCiz() {
 const kopyala = async (m, d) => { try { await navigator.clipboard.writeText(m); bildir(d); } catch { git('cep'); alanAc(true); $('cepMetin').value = m; bildir('Kopyalanamadı, kutudan alabilirsin'); } };
 $('kod').onclick = () => kopyala(durum.kod, 'Kod kopyalandı');
 $('paylas').onclick = async () => { const url = linki(durum.kod); if (navigator.share && matchMedia('(pointer:coarse)').matches) try { return await navigator.share({ title: durum.nota.ad, url }); } catch (e) { if (e && e.name === 'AbortError') return; } kopyala(url, 'Bağlantı kopyalandı'); };
+if (ALAN && 'serviceWorker' in navigator) {
+  const haber = () => { if (kopuk()) bildir('İnternet yok, cebindekiler ve son dinlediklerin çalıyor'); };
+  addEventListener('offline', async () => { await sakliOku(); while (yedekler.length && !yedekler[yedekler.length - 1].tam) yedekler.pop().sil(); haber(); }); addEventListener('online', () => { cepSakla(); yedekle(); });
+  navigator.serviceWorker.addEventListener('controllerchange', () => { cepSakla(); for (const u of Stok.inenler()) fetch(u).catch(() => {}); }); /* ilk gelişte sözler saklayıcıdan önce inmiş olur, bir de onun üstünden geçsin */ setTimeout(() => { haber(); navigator.serviceWorker.register('sw.js').catch(() => { /* saklama kapalı: site yine çalışır */ }); }, 3000); }
 if (ALAN) { document.querySelectorAll('[data-paylas]').forEach(e => { e.hidden = false; }); addEventListener('hashchange', () => { const k = Stok.linkten(hashtan()); if (k && k !== durum.kod) { git('ev'); yukle(k, GELEN, false); } }); }
 let indirici = null; const alanAc = a => { $('cepAlan').hidden = !a; $('iceri').setAttribute('aria-expanded', a); if (a) $('cepAlan').scrollIntoView({ block: 'nearest' }); };
 $('disari').onclick = async () => { const m = 'Raaastgele cebi\n' + cep.map(x => `${x.k}  ${Stok.bul(x.k).ad}`).join('\n') + '\n'; if (indirici) try { await indirici.save({ filename: 'raaastgele-cep.txt', data: m }); return bildir('Cep dosyaya kaydedildi'); } catch (e) { if (e && e.code === 'declined') return; } kopyala(m, 'Cepteki kodlar kopyalandı'); };
@@ -2616,7 +2625,7 @@ function kare(an) {
 }
 
 /* ---------- açılış ---------- */
-function ac(h) { ikili($('gun'), 'Günün şarkısı', Stok.bul(bugun()[0]).ad); kadrajla(true); const k = h && Stok.bul(String(h.kod || '')) && h.kod; const gelen = ALAN && Stok.linkten(hashtan()); if (gelen) yukle(gelen, GELEN, false); else if (k) yukle(k, h.kaynak || '', false); else yukle(...bugun(), false); cepYaz(); altSec(); requestAnimationFrame(kare); }
+function ac(h) { ikili($('gun'), 'Günün şarkısı', Stok.bul(bugun()[0]).ad); kadrajla(true); const k = h && Stok.bul(String(h.kod || '')) && h.kod; const gelen = ALAN && Stok.linkten(hashtan()); if (gelen) yukle(gelen, GELEN, false); else if (k) yukle(k, h.kaynak || '', false); else if (kopuk() && !sakli.has(Stok.bul(bugun()[0]).id)) yukle(sonrakiKod(), '', false); else yukle(...bugun(), false); cepYaz(); altSec(); requestAnimationFrame(kare); }
 if (window.claude && window.claude.hot && window.claude.hot.snapshot) { window.claude.hot.snapshot(() => ({ kod: durum.kod, kaynak: durum.kaynak })); window.claude.hot.ready ? window.claude.hot.ready(ac) : ac(window.claude.hot.data || {}); } else ac({});
 if (window.claude && window.claude.use) {
   window.claude.use('downloads').then(d => { if (d) { indirici = d; document.querySelectorAll('[data-dosya]').forEach(e => { e.hidden = false; }); } }).catch(() => {});
