@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Raaastgele</title>
 <meta name="description" content="Her basışta başka bir şarkı. Raaastgele, Türkçe, İngilizce, Japonca ve daha birçok dilde, hiçbir yerde duymadığın nostaljik aşk ve ayrılık şarkıları çalar.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-b3eWXsUKlasx3DLmF5TKforTD860z5sFnXRdWqdBV0g=' 'sha256-9Yc2IKn4FRODXABNmIYGQdWvIqKEgbj1J2Nd92SlDrg=' 'sha256-kr2YHREc7SHx9O5q6YvXfpD3AoWs/cM1hHFox7bjJqs=' 'sha256-zwnUFpLAgK783pHUdEL5DGXDY7YLnyJDMUpRL17Jdx8=' 'sha256-6nt+qskHPeUyg048ylqaXNKChEEoWU5awHh3fW/HcDA=' 'sha256-7yHe6Wf2C0ZZUX3gRKHRknWzP6YI6OkPOyzX6tdhSN4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-b3eWXsUKlasx3DLmF5TKforTD860z5sFnXRdWqdBV0g=' 'sha256-5wp4BBo0+GRGgv6ueIdbmSFZiBQhv4fDGb33Wo/W9Ro=' 'sha256-kr2YHREc7SHx9O5q6YvXfpD3AoWs/cM1hHFox7bjJqs=' 'sha256-zwnUFpLAgK783pHUdEL5DGXDY7YLnyJDMUpRL17Jdx8=' 'sha256-6nt+qskHPeUyg048ylqaXNKChEEoWU5awHh3fW/HcDA=' 'sha256-k4P9baCi1C3jRaBCQ14R8bwYrdjy4wtIXI/oxRUf3GA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -162,13 +162,14 @@ input::placeholder,textarea::placeholder{color:var(--gri);opacity:1}
 <section id="liste" aria-label="Bu şarkı">
   <div class="bas"><div class="yer" data-yer></div><p class="s" id="lAd"></p><p class="s g" id="lTur"></p><p class="s g" id="lTempo"></p></div>
   <div class="akan"><dl>
-    <dt id="lKarAd">Karışım</dt><dd id="lKar"></dd><dt>Dizi</dt><dd id="lDizi"></dd><dt>Ölçü</dt><dd id="lOlcu"></dd><dt>Çalgılar</dt><dd id="lCalgi"></dd><dt>Söyleyen</dt><dd id="lSes"></dd><dt>Dil</dt><dd id="lDil"></dd><dt>Konu</dt><dd id="lKonu"></dd><dt>Yapım</dt><dd>söz ve kurgu bizden, beste ve ses yapay zekâdan</dd><dt>Gizlilik</dt><dd><a href="gizlilik.html" target="_blank" rel="noopener" style="color:inherit;text-underline-offset:3px;text-decoration-thickness:1px">hiçbir bilgini toplamıyoruz</a></dd>
+    <dt id="lKarAd">Karışım</dt><dd id="lKar"></dd><dt>Dizi</dt><dd id="lDizi"></dd><dt>Ölçü</dt><dd id="lOlcu"></dd><dt>Çalgılar</dt><dd id="lCalgi"></dd><dt>Söyleyen</dt><dd id="lSes"></dd><dt>Dil</dt><dd id="lDil"></dd><dt>Konu</dt><dd id="lKonu"></dd><dt>Yapım</dt><dd>söz ve kurgu bizden, beste ve ses yapay zekâdan</dd>
     <dt>Vokal</dt><dd><button id="vokal" type="button" aria-pressed="true">Açık</button></dd>
     <dt>Cep</dt><dd><button id="lCebe" type="button" aria-pressed="false">Cebe at</button></dd>
+    <dt data-paylas hidden>Paylaş</dt><dd data-paylas hidden><button id="paylas" type="button"></button></dd>
     <dt>Kod</dt><dd><button id="kod" type="button"></button></dd>
     <dt data-dosya hidden>Dosya</dt><dd data-dosya hidden><button data-i="tam" type="button">Tamamı</button><button data-i="ayri" type="button">Parça parça</button></dd>
     <dt><label for="yazi">Ara</label></dt><dd><form id="ara"><input id="yazi" type="text" placeholder="adını ya da kod yaz" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" enterkeyhint="go"></form></dd>
-  </dl><button id="yeni2" class="s" type="button" style="margin-top:14px">Yeni şarkı</button></div>
+  <dt>Gizlilik</dt><dd><a href="gizlilik.html" target="_blank" rel="noopener" style="color:inherit;text-underline-offset:3px;text-decoration-thickness:1px">hiçbir bilgini toplamıyoruz</a></dd></dl><button id="yeni2" class="s" type="button" style="margin-top:14px">Yeni şarkı</button></div>
 </section>
 
 <section id="doom" tabindex="0" aria-label="Doomtıs. Yukarı kaydır, sıradaki klip gelsin">
@@ -270,6 +271,7 @@ if (typeof module !== 'undefined') module.exports = Zar;
 const Stok = (() => {
   let L = []; const K = new Map(), N = new Map();
   const kur = l => { L = l; K.clear(); N.clear(); for (const s of L) K.set(s.k, s); return L.length; };
+  const linkten = m => { const k = kodCoz(m), i = String(m).trim().toLowerCase(); return k && k !== 'eski' ? k : (L.find(s => s.id === i) || {}).k || null; };   // paylaşılan bağlantıdaki ad ya da kod
   const bul = kod => K.get(kod) || null, P = new Map(),
     /* sözün zamanı: parti dosyası bir kez iner, içindeki bütün şarkılara dağılır */
     ayrinti = s => { if (s.soz) return Promise.resolve(s); let p = P.get(s.d); if (!p) { p = (async () => { for (let i = 0; ; i++) try { const r = await fetch('sarki/' + s.d + '.json' + '?v=edf6f89c'); if (!r.ok) throw new Error(s.d + ' ' + r.status); const j = await r.json(); for (const x of L) if (x.d === s.d && j[x.id]) Object.assign(x, j[x.id]); return; } catch (e) { if (i > 1) throw e; await new Promise(t => setTimeout(t, 700 * (i + 1))); } })(); P.set(s.d, p); p.catch(() => P.delete(s.d)); } return p.then(() => s); },
@@ -302,7 +304,7 @@ const Stok = (() => {
     const W = A.map(s => { let w = Math.min(4, Math.max(.5, (PAY[s.dil] || .02) * A.length / adet[s.dil])); S.forEach((o, i) => { const y = 1 / (i + 1); if (o.tur === s.tur) w *= 1 - .9 * y; if (yer(o) === yer(s)) w *= 1 - .85 * y; if (o.konu.id === s.konu.id) w *= .04; if (i < 2 && kadin(o) === kadin(s)) w *= .55; if (i < 2 && !!o.dogu === !!s.dogu) w *= .5; if (i < 1 && Math.abs(o.his - s.his) < .08) w *= .7; if (i < 3 && o.dil === s.dil) w *= s.dil === 'tr' ? .6 : .12; }); return Math.max(w, 1e-6); });
     let r = Math.random() * W.reduce((a, b) => a + b, 0); for (let i = 0; i < A.length; i++) if ((r -= W[i]) < 0) return A[i].k; return A[A.length - 1].k;
   }
-  return { kur, bul, nota, kodCoz, gunun, isminin, adla, siradaki, get sayi() { return L.length; } };
+  return { kur, bul, nota, kodCoz, linkten, gunun, isminin, adla, siradaki, get sayi() { return L.length; } };
 })();
 if (typeof module !== 'undefined') module.exports = Stok;
 </script>
@@ -2426,6 +2428,7 @@ const Calar = (() => {
 const $ = i => document.getElementById(i), sakin = matchMedia('(prefers-reduced-motion:reduce)').matches, kis = (x, a, b) => x < a ? a : x > b ? b : x;
 const depo = { al(k, y) { try { return JSON.parse(localStorage.getItem('raaastgele.' + k)) ?? y; } catch { return y; } }, koy(k, v) { try { localStorage.setItem('raaastgele.' + k, JSON.stringify(v)); } catch { /* gizli pencere */ } } };
 let bildirZ = 0; const bildir = m => { const b = $('bildir'); b.textContent = m; b.classList.add('var'); clearTimeout(bildirZ); bildirZ = setTimeout(() => b.classList.remove('var'), 2200); };
+const ALAN = (document.querySelector('link[rel=canonical]') || {}).href || '';   // yalnız kendi sitesinde dolu: her şarkının kendi bağlantısı olur
 const dk = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'), yaz = (el, m) => { if (el._m !== m) { el._m = m; el.textContent = m; } };
 const ikili = (el, a, b) => { const m = a + '\u0001' + (b || ''); if (el._m === m) return; el._m = m; el.textContent = a; if (b) { const s = document.createElement('small'); s.textContent = b; el.append(s); } };
 const tamlayan = s => { const m = s.replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase().match(/[aeıioöuü]/g), v = { a: 'ı', ı: 'ı', e: 'i', i: 'i', o: 'u', u: 'u', ö: 'ü', ü: 'ü' }[m ? m[m.length - 1] : 'i']; return `${s}'${/[aeıioöuüAEIİOÖUÜ]$/.test(s) ? 'n' : ''}${v}n`; };
@@ -2512,10 +2515,11 @@ var bosta = f => (window.requestIdleCallback || (g => setTimeout(g, 400)))(f, { 
 const yedekler = [], YEDEK = 2;  // sıradaki şarkılar arkada iner: dokununca hemen çalar, üst üste geçilince de
 const yavas = () => Math.random() < 1 / 70 ? .93 : 1;
 const yedekle = () => { while (yedekler.length < YEDEK && durum.yer !== 'doom') { const kod = sonrakiKod(), y = new Kaset(kod, false, yavas()); y.n = Stok.nota(kod); yedekler.push(y); if (yedekler.length === 1) y.iste(); else yedekler[0].dosya ? yedekler[0].dosya.then(() => y.durum !== 'silindi' && y.iste(), () => {}) : y.iste(); bosta(() => { if (y.durum !== 'silindi' && resim.hazirla && yedekler[0] === y) resim.hazirla(y.n); }); } };
+const linki = kod => ALAN + Stok.bul(kod).id, hashtan = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch { return ''; } }, GELEN = 'sana gönderildi';
 function yukle(kod, kaynak = '', cal = true, kaset = null) {
   if (durum.kaset && durum.kaset !== kaset) durum.kaset.sil(); const n = Stok.nota(kod), g = n.gorunen; Object.assign(durum, { kod, nota: n, kaynak, kaset: kaset || new Kaset(kod), sn: n.sn }); siradakiler.delete(kod); if (cal) { if (duyulan.has(kod) && duyulan.size >= Stok.sayi && !yukle.bitti && !kaynak) { yukle.bitti = true; bildir('Raftaki bütün şarkıları dinledin, baştan dönüyoruz'); } duydu(kod); }
   sozler.nota(n); calanlar.nota(n); Cizgi.tut = null; if (durum.yer !== 'doom') resme(n); durum.ustBekliyor = true;
-  { const q = Stok.bul(kod).karisim; yaz($('lKar'), q || ''); $('lKar').hidden = $('lKarAd').hidden = !q; } yaz($('lDizi'), g.dizi); yaz($('lOlcu'), `${g.olcu}, tempo ${g.tempo}`); yaz($('lCalgi'), n.calgi.join(', ')); yaz($('lDil'), dilAd(g)); yaz($('lSes'), n.vokal.ad); yaz($('lKonu'), n.gizli.konu.ad); yaz($('kod'), n.kod);
+  { const q = Stok.bul(kod).karisim; yaz($('lKar'), q || ''); $('lKar').hidden = $('lKarAd').hidden = !q; } yaz($('lDizi'), g.dizi); yaz($('lOlcu'), `${g.olcu}, tempo ${g.tempo}`); yaz($('lCalgi'), n.calgi.join(', ')); yaz($('lDil'), dilAd(g)); yaz($('lSes'), n.vokal.ad); yaz($('lKonu'), n.gizli.konu.ad); yaz($('kod'), n.kod); if (ALAN) { yaz($('paylas'), linki(kod).replace(/^https?:\/\//, '')); if (location.hash && Stok.linkten(hashtan()) !== kod) history.replaceState(null, '', location.pathname); }
   $('ozet').textContent = `${n.ad}, ${g.tur}, ${g.dizi}, ${dilAd(g)}`; dosyaTus(); tuslar(); if (cal) durum.kaset.basla(0); else durum.kaset.iste(); saat(); if (durum.kaset.tam) yedekle(); else durum.kaset.onde = yedekle; if (durum.yer === 'cep') cepIsaret();
 }
 function ustYaz() { const n = durum.nota, g = n.gorunen; durum.ustBekliyor = false; if (ustYaz.k !== n.kod) { ustYaz.k = n.kod; ['ustAd', 'ustDizi', 'ustTempo'].forEach((i, k) => cam.akit($(i), k * .13)); } ikili($('ustAd'), n.ad, durum.kaynak || n.anlam || g.tur); ikili($('ustDizi'), g.dizi, n.anlam && !durum.kaynak ? `${g.olcu}, ${g.tur}` : g.olcu); ikili($('ustTempo'), 'Tempo ' + g.tempo, dilAd(g)); const en = $('ust').clientWidth; for (const i of ['ustAd', 'ustDizi', 'ustTempo']) sigdir($(i), en); for (const [a, b] of [['lAd', 'lTur'], ['cAd', 'cTur']]) { yaz($(a), n.ad); yaz($(b), g.tur); sigdir($(a), $(a).clientWidth); sigdir($(b), $(b).clientWidth); } $('bak').setAttribute('aria-label', 'Yeni şarkı için resme dokun. ' + (resim.aciklama() || '')); }
@@ -2555,6 +2559,8 @@ function cepCiz() {
 }
 const kopyala = async (m, d) => { try { await navigator.clipboard.writeText(m); bildir(d); } catch { git('cep'); alanAc(true); $('cepMetin').value = m; bildir('Kopyalanamadı, kutudan alabilirsin'); } };
 $('kod').onclick = () => kopyala(durum.kod, 'Kod kopyalandı');
+$('paylas').onclick = async () => { const url = linki(durum.kod); if (navigator.share && matchMedia('(pointer:coarse)').matches) try { return await navigator.share({ title: durum.nota.ad, url }); } catch (e) { if (e && e.name === 'AbortError') return; } kopyala(url, 'Bağlantı kopyalandı'); };
+if (ALAN) { document.querySelectorAll('[data-paylas]').forEach(e => { e.hidden = false; }); addEventListener('hashchange', () => { const k = Stok.linkten(hashtan()); if (k && k !== durum.kod) { git('ev'); yukle(k, GELEN, false); } }); }
 let indirici = null; const alanAc = a => { $('cepAlan').hidden = !a; $('iceri').setAttribute('aria-expanded', a); if (a) $('cepAlan').scrollIntoView({ block: 'nearest' }); };
 $('disari').onclick = async () => { const m = 'Raaastgele cebi\n' + cep.map(x => `${x.k}  ${Stok.bul(x.k).ad}`).join('\n') + '\n'; if (indirici) try { await indirici.save({ filename: 'raaastgele-cep.txt', data: m }); return bildir('Cep dosyaya kaydedildi'); } catch (e) { if (e && e.code === 'declined') return; } kopyala(m, 'Cepteki kodlar kopyalandı'); };
 $('iceri').onclick = () => { alanAc($('cepAlan').hidden); if (!$('cepAlan').hidden) $('cepMetin').focus(); };
@@ -2610,7 +2616,7 @@ function kare(an) {
 }
 
 /* ---------- açılış ---------- */
-function ac(h) { ikili($('gun'), 'Günün şarkısı', Stok.bul(bugun()[0]).ad); kadrajla(true); const k = h && Stok.bul(String(h.kod || '')) && h.kod; if (k) yukle(k, h.kaynak || '', false); else yukle(...bugun(), false); cepYaz(); altSec(); requestAnimationFrame(kare); }
+function ac(h) { ikili($('gun'), 'Günün şarkısı', Stok.bul(bugun()[0]).ad); kadrajla(true); const k = h && Stok.bul(String(h.kod || '')) && h.kod; const gelen = ALAN && Stok.linkten(hashtan()); if (gelen) yukle(gelen, GELEN, false); else if (k) yukle(k, h.kaynak || '', false); else yukle(...bugun(), false); cepYaz(); altSec(); requestAnimationFrame(kare); }
 if (window.claude && window.claude.hot && window.claude.hot.snapshot) { window.claude.hot.snapshot(() => ({ kod: durum.kod, kaynak: durum.kaynak })); window.claude.hot.ready ? window.claude.hot.ready(ac) : ac(window.claude.hot.data || {}); } else ac({});
 if (window.claude && window.claude.use) {
   window.claude.use('downloads').then(d => { if (d) { indirici = d; document.querySelectorAll('[data-dosya]').forEach(e => { e.hidden = false; }); } }).catch(() => {});
