@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Raaastgele</title>
 <meta name="description" content="Her basışta başka bir şarkı. Raaastgele, Türkçe, İngilizce, Japonca ve daha birçok dilde, hiçbir yerde duymadığın nostaljik aşk ve ayrılık şarkıları çalar.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-b3eWXsUKlasx3DLmF5TKforTD860z5sFnXRdWqdBV0g=' 'sha256-v1l/soNyuDaVed4akGyVIKAqTfhpA6mjgZkq4XYwGJg=' 'sha256-kr2YHREc7SHx9O5q6YvXfpD3AoWs/cM1hHFox7bjJqs=' 'sha256-zwnUFpLAgK783pHUdEL5DGXDY7YLnyJDMUpRL17Jdx8=' 'sha256-pdbzBLXAOyiyArF2Dr1zEawU7UyJLaZbmTOxPm9ERmc=' 'sha256-ux96QqVWFLO3P/aW5zqUSezSU/RsH4mktA5ZtOIlGtQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-b3eWXsUKlasx3DLmF5TKforTD860z5sFnXRdWqdBV0g=' 'sha256-giZPmchdb0oYMPaV8el2LykDrUZ0rYRWz31qlxv7zOM=' 'sha256-kr2YHREc7SHx9O5q6YvXfpD3AoWs/cM1hHFox7bjJqs=' 'sha256-zwnUFpLAgK783pHUdEL5DGXDY7YLnyJDMUpRL17Jdx8=' 'sha256-pdbzBLXAOyiyArF2Dr1zEawU7UyJLaZbmTOxPm9ERmc=' 'sha256-3KfDPNDNBzGGolAi5JNhQyk5fhV8iHzI+Vw3sysxoOA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -272,7 +272,7 @@ const Stok = (() => {
   let L = []; const K = new Map(), N = new Map();
   const kur = l => { L = l; K.clear(); N.clear(); for (const s of L) K.set(s.k, s); return L.length; };
   const linkten = m => { const k = kodCoz(m), i = String(m).trim().toLowerCase(); return k && k !== 'eski' ? k : (L.find(s => s.id === i) || {}).k || null; };   // paylaşılan bağlantıdaki ad ya da kod
-  const SOZ = d => 'sarki/' + d + '.json?v=79ce534e', bul = kod => K.get(kod) || null, P = new Map(),
+  const SOZ = d => 'sarki/' + d + '.json?v=d1e960bf', bul = kod => K.get(kod) || null, P = new Map(),
     /* sözün zamanı: parti dosyası bir kez iner, içindeki bütün şarkılara dağılır */
     ayrinti = s => { if (s.soz) return Promise.resolve(s); let p = P.get(s.d); if (!p) { p = (async () => { for (let i = 0; ; i++) try { const r = await fetch(SOZ(s.d)); if (!r.ok) throw new Error(s.d + ' ' + r.status); const j = await r.json(); for (const x of L) if (x.d === s.d && j[x.id]) Object.assign(x, j[x.id]); return; } catch (e) { if (i > 1) throw e; await new Promise(t => setTimeout(t, 700 * (i + 1))); } })(); P.set(s.d, p); p.catch(() => P.delete(s.d)); } return p.then(() => s); },
     kodCoz = m => { const k = Zar.kodCoz(m); return k === 'eski' || K.has(k) ? k : null; };
@@ -2433,7 +2433,7 @@ const ALAN = (document.querySelector('link[rel=canonical]') || {}).href || '';  
 const dk = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'), yaz = (el, m) => { if (el._m !== m) { el._m = m; el.textContent = m; } };
 const ikili = (el, a, b) => { const m = a + '\u0001' + (b || ''); if (el._m === m) return; el._m = m; el.textContent = a; if (b) { const s = document.createElement('small'); s.textContent = b; el.append(s); } };
 const tamlayan = s => { const m = s.replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase().match(/[aeıioöuü]/g), v = { a: 'ı', ı: 'ı', e: 'i', i: 'i', o: 'u', u: 'u', ö: 'ü', ü: 'ü' }[m ? m[m.length - 1] : 'i']; return `${s}'${/[aeıioöuüAEIİOÖUÜ]$/.test(s) ? 'n' : ''}${v}n`; };
-try { Stok.kur(await (await fetch('sarki/liste.json?v=79ce534e')).json()); } catch (e) { console.error(e); return bildir('Şarkı listesi inmedi. Sayfayı yenile.'); }
+try { Stok.kur(await (await fetch('sarki/liste.json?v=d1e960bf')).json()); } catch (e) { console.error(e); return bildir('Şarkı listesi inmedi. Sayfayı yenile.'); }
 const { Kaset, sesAc } = Calar; Calar.hataVer(() => bildir('Şarkı inmedi, yeniden dokun')); Calar.vokal(depo.al('vokal', true) !== false);
 
 const dilAd = g => ({ tr: 'Türkçe', en: 'İngilizce', ja: 'Japonca', es: 'İspanyolca', fr: 'Fransızca', it: 'İtalyanca', ko: 'Korece', pt: 'Portekizce', el: 'Yunanca', ru: 'Rusça', ar: 'Arapça', de: 'Almanca', fa: 'Farsça', uy: 'uydurma dil' })[g.vokal] || 'sözsüz';
