@@ -1,7 +1,7 @@
 /* Raaastgele internetsiz de açılır: sayfa, cepteki şarkılar ve son dinlenenler tarayıcıda durur.
    İnternet varken sayfa hep tazedir. Sürümleri site.py yazar. */
-const KABUK = 'kabuk-fbecf3fc', SON = 'sarki', SOZ = 'soz', EN = 40;                                  // EN: son dinlenenlerden kaçı dursun
-const ILK = ['./', 'sarki/liste.json?v=764d9d5e', 'opus-decoder.min.js', 'site.webmanifest', 'simge-32.png', 'simge-192.png'], ES = { ignoreVary: true }, HER = { ignoreVary: true, ignoreSearch: true };
+const KABUK = 'kabuk-221ce4c1', SON = 'sarki', SOZ = 'soz', EN = 40;                                  // EN: son dinlenenlerden kaçı dursun
+const ILK = ['./', 'sarki/liste.json?v=33eae4c7', 'opus-decoder.min.js', 'site.webmanifest', 'simge-32.png', 'simge-192.png'], ES = { ignoreVary: true }, HER = { ignoreVary: true, ignoreSearch: true };
 const koy = (e, f) => e.waitUntil(f().catch(() => { /* yer kalmadıysa saklanmaz, çalmaya engel değil */ }));
 
 self.addEventListener('install', e => e.waitUntil(caches.open(KABUK).then(c => c.addAll(ILK.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
